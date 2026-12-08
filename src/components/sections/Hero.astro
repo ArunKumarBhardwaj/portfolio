@@ -1,0 +1,134 @@
+---
+import { SITE, LINKS, PROJECTS, experience } from "../../data/site";
+import { LocalTime } from "../LocalTime";
+
+const exp = experience();
+const stats = [
+  { value: `${exp.years}+`, unit: "yrs", label: "Shipping React Native" },
+  { value: `${PROJECTS.length + 2}`, unit: "apps", label: "Apps built & shipped" },
+  { value: "99.9", unit: "%", label: "Crash-free releases" },
+  { value: "2", unit: "stores", label: "App Store & Google Play" },
+];
+---
+
+<section
+  id="top"
+  data-spotlight
+  class="relative isolate overflow-hidden pt-32 sm:pt-40 pb-16 sm:pb-24"
+>
+  <div class="spotlight pointer-events-none absolute inset-0 -z-10" aria-hidden="true"></div>
+  <div class="dot-grid pointer-events-none absolute inset-0 -z-10" aria-hidden="true"></div>
+
+  <div class="mx-auto w-full max-w-5xl px-5 sm:px-10">
+    <div class="fade-up flex flex-wrap items-center gap-3" style="--d: 0.05s">
+      <img
+        src="/avatar.webp"
+        alt="Illustrated portrait of Arun"
+        width="40"
+        height="40"
+        class="h-10 w-10 rounded-full border border-border object-cover"
+      />
+      {
+        SITE.available && (
+          <span class="inline-flex items-center gap-2 rounded-full border border-border bg-surface/70 px-3 py-1.5 text-xs text-muted backdrop-blur">
+            <span class="relative flex h-2 w-2">
+              <span class="ping absolute inline-flex h-full w-full rounded-full bg-status opacity-70" />
+              <span class="relative inline-flex h-2 w-2 rounded-full bg-status" />
+            </span>
+            Open to freelance &amp; full-time roles
+          </span>
+        )
+      }
+    </div>
+
+    <h1
+      class="mt-8 font-display font-semibold tracking-[-0.04em] leading-[0.9] text-[clamp(3.1rem,12.5vw,9.25rem)]"
+    >
+      <span class="sr-only">Arun Kumar Bhardwaj, React Native and Expo engineer. I ship apps people use.</span>
+      <span class="rise" aria-hidden="true"><span style="--d: 0.1s">I ship apps</span></span>
+      <span class="rise" aria-hidden="true"
+        ><span style="--d: 0.22s"
+          >people <em class="font-display not-italic text-signal">use</em>.</span
+        ></span
+      >
+    </h1>
+
+    <div class="mt-10 sm:mt-12 grid gap-8 md:grid-cols-[minmax(0,1fr)_auto] md:items-end">
+      <p
+        class="fade-up max-w-[36rem] text-lg sm:text-xl leading-relaxed text-muted"
+        style="--d: 0.5s"
+      >
+        I’m <span class="text-foreground">Arun Kumar Bhardwaj</span>, a mobile
+        engineer building iOS and Android apps with
+        <span class="text-foreground">React Native and Expo</span> — from the first
+        screen through EAS builds to the store review. Currently a software engineer
+        at <a
+          href={LINKS.company}
+          target="_blank"
+          rel="noopener noreferrer"
+          class="text-foreground underline decoration-border-strong underline-offset-4 transition-colors hover:decoration-signal"
+          >iTechnolabs</a
+        >.
+      </p>
+
+      <div
+        class="fade-up flex flex-col gap-1 font-mono text-xs text-muted md:items-end md:text-right"
+        style="--d: 0.65s"
+      >
+        <span class="inline-flex items-center gap-1.5">
+          <svg class="h-3.5 w-3.5" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" aria-hidden="true"><path d="M20 10c0 4.99-5.54 10.19-7.4 11.8a1 1 0 0 1-1.2 0C9.54 20.19 4 14.99 4 10a8 8 0 0 1 16 0" /><circle cx="12" cy="10" r="3" /></svg>
+          {SITE.location}
+        </span>
+        <span class="text-foreground"><LocalTime client:idle timeZone={SITE.timeZone} /></span>
+      </div>
+    </div>
+
+    <div
+      class="fade-up mt-10 flex flex-wrap items-center gap-3 text-sm"
+      style="--d: 0.75s"
+    >
+      <a
+        href="#work"
+        class="group inline-flex items-center gap-2 rounded-full bg-inverse px-5 py-3 font-medium text-inverse-fg transition-colors duration-300 hover:bg-signal hover:text-white"
+      >
+        See shipped work
+        <svg class="h-4 w-4 transition-transform duration-300 group-hover:translate-y-0.5" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" aria-hidden="true"><path d="M12 5v14M19 12l-7 7-7-7" /></svg>
+      </a>
+      <a
+        href={`mailto:${SITE.email}`}
+        class="inline-flex items-center gap-2 rounded-full border border-border bg-surface px-5 py-3 font-medium text-foreground transition-colors hover:border-border-strong"
+      >
+        Get in touch
+      </a>
+      <a
+        href={LINKS.resume}
+        download="ARUN_RESUME.pdf"
+        class="px-2 py-3 text-muted underline decoration-border-strong underline-offset-4 transition-colors hover:text-foreground hover:decoration-signal"
+      >
+        Résumé (PDF)
+      </a>
+    </div>
+
+    <dl
+      class="mt-16 sm:mt-20 grid grid-cols-2 overflow-hidden rounded-2xl border border-border bg-border gap-px md:grid-cols-4"
+    >
+      {
+        stats.map((s, i) => (
+          <div
+            class="fade-up bg-background/90 px-5 py-5 sm:px-6 sm:py-6 backdrop-blur"
+            style={`--d: ${0.85 + i * 0.07}s`}
+          >
+            <dt class="sr-only">{s.label}</dt>
+            <dd>
+              <span class="font-display text-3xl sm:text-4xl font-semibold tracking-tight tabular-nums">
+                {s.value}
+              </span>
+              <span class="ml-1 font-mono text-xs text-muted-soft">{s.unit}</span>
+              <p class="mt-1 text-[13px] text-muted">{s.label}</p>
+            </dd>
+          </div>
+        ))
+      }
+    </dl>
+  </div>
+</section>

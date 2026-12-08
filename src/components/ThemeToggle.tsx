@@ -148,10 +148,11 @@ export function ThemeToggle() {
       ref={buttonRef}
       type="button"
       onClick={toggleTheme}
+      data-theme-toggle
       aria-label={
         theme === "dark" ? "Switch to light mode" : "Switch to dark mode"
       }
-      className="relative inline-flex h-8 w-8 items-center justify-center rounded-lg border border-border bg-surface text-muted transition-colors hover:border-border-strong hover:text-foreground cursor-pointer"
+      className="relative inline-flex h-8 w-8 items-center justify-center rounded-full border border-border bg-surface text-muted transition-colors hover:border-border-strong hover:text-foreground cursor-pointer"
     >
       <span className="sr-only">Toggle theme</span>
       {isClient ? (

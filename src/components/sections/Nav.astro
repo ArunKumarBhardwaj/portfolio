@@ -1,0 +1,72 @@
+---
+import { ThemeToggle } from "../ThemeToggle";
+import { CommandPalette } from "../CommandPalette";
+import { SITE, LINKS } from "../../data/site";
+
+const items = [
+  { id: "work", label: "Work" },
+  { id: "capabilities", label: "Capabilities" },
+  { id: "experience", label: "Experience" },
+  { id: "contact", label: "Contact" },
+];
+---
+
+<div
+  class="scroll-progress fixed inset-x-0 top-0 z-[70] h-[2px] bg-signal"
+  aria-hidden="true"
+>
+</div>
+
+<header
+  data-navbar
+  class="fixed inset-x-0 top-0 z-50 px-3 pt-3 sm:pt-4"
+>
+  <nav
+    aria-label="Primary"
+    class="nav-shell mx-auto flex h-12 max-w-5xl items-center justify-between gap-3 rounded-full border border-transparent px-2 pl-4"
+  >
+    <a
+      href="#top"
+      class="group flex items-center gap-2 font-mono text-xs text-foreground"
+      aria-label={`${SITE.name}, back to top`}
+    >
+      <span
+        class="grid h-6 w-6 place-items-center rounded-full bg-inverse text-[10px] font-semibold text-inverse-fg transition-colors group-hover:bg-signal group-hover:text-white"
+        >AB</span
+      >
+      <span class="hidden sm:inline">Arun Bhardwaj</span>
+    </a>
+
+    <ul class="hidden items-center gap-1 md:flex">
+      {
+        items.map((i) => (
+          <li>
+            <a
+              href={`#${i.id}`}
+              data-nav={i.id}
+              class="relative rounded-full px-3 py-1.5 text-[13px] text-muted transition-colors hover:text-foreground data-[active]:text-foreground data-[active]:bg-surface-muted"
+            >
+              {i.label}
+            </a>
+          </li>
+        ))
+      }
+    </ul>
+
+    <div class="flex items-center gap-2">
+      <CommandPalette
+        client:idle
+        email={SITE.email}
+        github={LINKS.github}
+        linkedin={LINKS.linkedin}
+        resume={LINKS.resume}
+      />
+      <ThemeToggle client:load />
+      <a
+        href="#contact"
+        class="hidden sm:inline-flex h-8 items-center rounded-full bg-inverse px-3.5 text-[13px] font-medium text-inverse-fg transition-colors hover:bg-signal hover:text-white"
+        >Let’s talk</a
+      >
+    </div>
+  </nav>
+</header>

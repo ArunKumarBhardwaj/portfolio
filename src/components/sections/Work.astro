@@ -1,0 +1,122 @@
+---
+import { PROJECTS, MORE_PROJECTS } from "../../data/site";
+import PhoneMock from "../mocks/PhoneMock.astro";
+import SectionHead from "./SectionHead.astro";
+---
+
+<section id="work" class="py-16 sm:py-24">
+  <div class="mx-auto w-full max-w-5xl px-5 sm:px-10">
+    <SectionHead
+      index="01"
+      eyebrow="Selected work"
+      title="Apps in people’s<br/>pockets."
+      lede="Production apps I’ve built with React Native and Expo — maps, payments, real-time data and video, shipped to both stores."
+    />
+
+    <ol class="space-y-6 sm:space-y-8">
+      {
+        PROJECTS.map((p, i) => {
+          const flip = i % 2 === 1;
+          return (
+            <li data-reveal>
+              <article
+                class="group relative grid overflow-hidden rounded-[28px] border border-border bg-surface md:grid-cols-2"
+                style={`--accent: ${p.accent}`}
+                aria-labelledby={`p-${i}`}
+              >
+                <div
+                  class:list={[
+                    "relative flex items-center justify-center overflow-hidden px-6 pt-10 pb-0 md:py-12 min-h-[340px] md:min-h-[520px]",
+                    flip && "md:order-2",
+                  ]}
+                >
+                  <div
+                    class="absolute inset-0 opacity-[0.16] dark:opacity-[0.22] transition-opacity duration-700 group-hover:opacity-30"
+                    style="background: radial-gradient(120% 80% at 50% 100%, var(--accent), transparent 70%);"
+                  />
+                  <div class="dot-grid absolute inset-0" />
+                  <div class="relative translate-y-16 md:translate-y-0 transition-transform duration-700 ease-out-expo group-hover:-translate-y-2 md:group-hover:-translate-y-3 group-hover:rotate-[-1.5deg]">
+                    <PhoneMock kind={p.mock} accent={p.accent} />
+                  </div>
+                </div>
+
+                <div
+                  class:list={[
+                    "relative z-10 flex flex-col border-t border-border bg-surface p-6 sm:p-9 md:border-t-0",
+                    flip ? "md:border-r" : "md:border-l",
+                  ]}
+                >
+                  <div class="flex items-center justify-between font-mono text-xs text-muted-soft">
+                    <span>{String(i + 1).padStart(2, "0")}</span>
+                    <span class="inline-flex items-center gap-1.5">
+                      <span class="h-2 w-2 rounded-full" style="background: var(--accent)" />
+                      {p.links ? "Live on the stores" : "iOS · Android"}
+                    </span>
+                  </div>
+                  <h3
+                    id={`p-${i}`}
+                    class="mt-6 font-display text-4xl sm:text-5xl font-semibold tracking-[-0.03em]"
+                  >
+                    {p.name}
+                  </h3>
+                  <p class="mt-2 text-[15px] font-medium text-foreground/80">{p.tagline}</p>
+                  <p class="mt-4 text-[15px] leading-relaxed text-muted">{p.summary}</p>
+
+                  <ul class="mt-5 space-y-2 text-sm text-muted">
+                    {p.highlights.map((h) => (
+                      <li class="flex gap-2.5">
+                        <svg class="mt-[3px] h-3.5 w-3.5 flex-none" style="color: var(--accent)" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="3" aria-hidden="true"><path d="M20 6 9 17l-5-5" /></svg>
+                        <span>{h}</span>
+                      </li>
+                    ))}
+                  </ul>
+
+                  <div class="mt-auto pt-7">
+                    <ul class="flex flex-wrap gap-1.5" aria-label="Tech stack">
+                      {p.stack.map((s) => (
+                        <li class="rounded-full border border-border px-2.5 py-1 font-mono text-[11px] text-muted">{s}</li>
+                      ))}
+                    </ul>
+                    {p.links && (
+                      <div class="mt-5 flex flex-wrap gap-2">
+                        {p.links.map((l) => (
+                          <a
+                            href={l.href}
+                            target="_blank"
+                            rel="noopener noreferrer"
+                            class="group/link inline-flex items-center gap-1.5 rounded-full bg-inverse px-4 py-2 text-[13px] font-medium text-inverse-fg transition-colors hover:bg-signal hover:text-white"
+                          >
+                            {l.label}
+                            <span class="sr-only">for {p.name} (opens in a new tab)</span>
+                            <svg class="h-3.5 w-3.5 transition-transform duration-300 group-hover/link:translate-x-0.5 group-hover/link:-translate-y-0.5" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" aria-hidden="true"><path d="M7 17 17 7M7 7h10v10" /></svg>
+                          </a>
+                        ))}
+                      </div>
+                    )}
+                  </div>
+                </div>
+              </article>
+            </li>
+          );
+        })
+      }
+    </ol>
+
+    <div class="mt-14" data-reveal>
+      <p class="font-mono text-xs text-muted-soft">Also built</p>
+      <ul class="mt-4 grid gap-4 sm:grid-cols-2">
+        {
+          MORE_PROJECTS.map((p) => (
+            <li class="rounded-2xl border border-border bg-surface p-6 transition-colors hover:border-border-strong">
+              <div class="flex items-baseline justify-between gap-3">
+                <h3 class="font-display text-2xl font-semibold tracking-tight">{p.name}</h3>
+                <span class="font-mono text-[11px] text-muted-soft">{p.stack}</span>
+              </div>
+              <p class="mt-2 text-sm leading-relaxed text-muted">{p.summary}</p>
+            </li>
+          ))
+        }
+      </ul>
+    </div>
+  </div>
+</section>

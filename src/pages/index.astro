@@ -1,8 +1,24 @@
 ---
 import BaseLayout from "../layouts/BaseLayout.astro";
-import { Portfolio } from "../components/Portfolio";
+import Nav from "../components/sections/Nav.astro";
+import Hero from "../components/sections/Hero.astro";
+import Marquee from "../components/sections/Marquee.astro";
+import Work from "../components/sections/Work.astro";
+import Capabilities from "../components/sections/Capabilities.astro";
+import Experience from "../components/sections/Experience.astro";
+import Toolbox from "../components/sections/Toolbox.astro";
+import Contact from "../components/sections/Contact.astro";
 ---
 
 <BaseLayout>
-  <Portfolio client:load />
+  <Nav />
+  <main id="main">
+    <Hero />
+    <Marquee />
+    <Work />
+    <Capabilities />
+    <Experience />
+    <Toolbox />
+    <Contact />
+  </main>
 </BaseLayout>
