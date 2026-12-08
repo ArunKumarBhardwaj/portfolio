@@ -1,24 +1,109 @@
 ---
 import BaseLayout from "../layouts/BaseLayout.astro";
-import Nav from "../components/sections/Nav.astro";
-import Hero from "../components/sections/Hero.astro";
-import Marquee from "../components/sections/Marquee.astro";
-import Work from "../components/sections/Work.astro";
-import Capabilities from "../components/sections/Capabilities.astro";
-import Experience from "../components/sections/Experience.astro";
-import Toolbox from "../components/sections/Toolbox.astro";
-import Contact from "../components/sections/Contact.astro";
+import { ThemeToggle } from "../components/ThemeToggle";
+import { LocalTime } from "../components/LocalTime";
+import { CopyEmail } from "../components/CopyEmail";
+import { SITE, LINKS, PROJECTS, EXPERIENCE, STACK, EDUCATION } from "../data/site";
+
+const h2 = "text-[15px] font-medium text-faint";
+const row = "row grid gap-x-8 gap-y-1 sm:grid-cols-[8.5rem_minmax(0,1fr)]";
 ---
 
 <BaseLayout>
-  <Nav />
-  <main id="main">
-    <Hero />
-    <Marquee />
-    <Work />
-    <Capabilities />
-    <Experience />
-    <Toolbox />
-    <Contact />
+  <main class="mx-auto w-full max-w-[620px] px-5 pt-16 pb-20 sm:px-6 sm:pt-28 sm:pb-28">
+    <header class="enter flex items-start justify-between gap-6" style="--i:0">
+      <div>
+        <h1 class="text-[17px] font-semibold leading-snug tracking-[-0.01em]">{SITE.name}</h1>
+        <p class="text-[17px] leading-snug text-muted">{SITE.role}</p>
+      </div>
+      <ThemeToggle client:load />
+    </header>
+
+    <section class="enter mt-12 space-y-4 text-[17px] leading-[1.65]" style="--i:1" aria-label="About">
+      <p>
+        I build iOS and Android apps with React Native and Expo. For the past {SITE.years} years
+        I’ve taken apps from the first screen to the store listing: maps and background location,
+        payments, real-time data, streaming AI and video.
+      </p>
+      <p class="text-muted">
+        Most of my work lives close to the platform. Config plugins and native modules when
+        JavaScript isn’t enough, EAS pipelines that make releases boring, and keeping crash rates
+        under 0.1% once an app is live.
+      </p>
+      <p class="text-muted">
+        Based in {SITE.location}, where it’s <LocalTime client:idle timeZone={SITE.timeZone} label="" />.
+      </p>
+    </section>
+
+    <section class="enter mt-16" style="--i:2" aria-labelledby="work">
+      <h2 id="work" class={h2}>Selected work</h2>
+      <ul class="focus-list mt-5 space-y-7">
+        {
+          PROJECTS.map((p) => (
+            <li class={row}>
+              <h3 class="font-medium">{p.name}</h3>
+              <div>
+                <p class="text-muted">{p.summary}</p>
+                <p class="mt-1.5 text-[14px] text-faint">{p.stack}</p>
+                {p.links && (
+                  <p class="mt-1 flex flex-wrap gap-x-4 gap-y-1 text-[14px]">
+                    {p.links.map((l) => (
+                      <a class="link" href={l.href} target="_blank" rel="noopener noreferrer">
+                        {l.label}
+                        <span aria-hidden="true">{" ↗"}</span>
+                      </a>
+                    ))}
+                  </p>
+                )}
+              </div>
+            </li>
+          ))
+        }
+      </ul>
+    </section>
+
+    <section class="enter mt-16" style="--i:3" aria-labelledby="experience">
+      <h2 id="experience" class={h2}>Experience</h2>
+      <ul class="focus-list mt-5 space-y-6">
+        {
+          EXPERIENCE.map((e) => (
+            <li class={row}>
+              <p class="tabular-nums text-faint">{e.period}</p>
+              <div>
+                <h3 class="font-medium">{e.company}</h3>
+                <p class="text-muted">{e.note}</p>
+              </div>
+            </li>
+          ))
+        }
+      </ul>
+    </section>
+
+    <section class="enter mt-16" style="--i:4" aria-labelledby="stack">
+      <h2 id="stack" class={h2}>Tools</h2>
+      <p class="mt-5 text-muted">{STACK}</p>
+      <p class="mt-4 text-muted">{EDUCATION}</p>
+    </section>
+
+    <section class="enter mt-16" style="--i:5" aria-labelledby="contact">
+      <h2 id="contact" class={h2}>Contact</h2>
+      <p class="mt-5 text-muted">
+        Building something for iOS and Android? Email is the fastest way to reach me.
+      </p>
+      <div class="mt-4 flex flex-wrap items-center gap-x-5 gap-y-2">
+        <a class="link font-medium" href={`mailto:${SITE.email}`}>{SITE.email}</a>
+        <CopyEmail client:visible email={SITE.email} />
+      </div>
+      <ul class="mt-4 flex flex-wrap gap-x-5 gap-y-2">
+        <li><a class="link" href={LINKS.github} target="_blank" rel="noopener noreferrer">GitHub</a></li>
+        <li><a class="link" href={LINKS.linkedin} target="_blank" rel="noopener noreferrer">LinkedIn</a></li>
+        <li><a class="link" href={LINKS.resume} download="ARUN_RESUME.pdf">Résumé (PDF)</a></li>
+        <li><a class="link" href={`tel:${SITE.phone.replace(/\s/g, "")}`}>{SITE.phone}</a></li>
+      </ul>
+    </section>
+
+    <footer class="enter mt-20 border-t border-rule pt-6 text-[14px] text-faint" style="--i:6">
+      © {new Date().getFullYear()} {SITE.name}
+    </footer>
   </main>
 </BaseLayout>

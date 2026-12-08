@@ -152,17 +152,17 @@ export function ThemeToggle() {
       aria-label={
         theme === "dark" ? "Switch to light mode" : "Switch to dark mode"
       }
-      className="relative inline-flex h-8 w-8 items-center justify-center rounded-full border border-border bg-surface text-muted transition-colors hover:border-border-strong hover:text-foreground cursor-pointer"
+      className="relative -mr-2 inline-flex h-9 w-9 flex-none items-center justify-center rounded-full text-faint transition-colors hover:bg-hover hover:text-ink cursor-pointer"
     >
       <span className="sr-only">Toggle theme</span>
       {isClient ? (
         theme === "dark" ? (
-          <Sun className="h-3.5 w-3.5" />
+          <Sun className="h-4 w-4" />
         ) : (
-          <Moon className="h-3.5 w-3.5" />
+          <Moon className="h-4 w-4" />
         )
       ) : (
-        <Sun className="h-3.5 w-3.5 opacity-0" aria-hidden />
+        <Sun className="h-4 w-4 opacity-0" aria-hidden />
       )}
     </button>
   );

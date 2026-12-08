@@ -1,20 +1,20 @@
 ---
 import "../styles/global.css";
-import { SITE, LINKS, experience } from "../data/site";
+import { SITE, LINKS } from "../data/site";
 
 interface Props {
   title?: string;
   description?: string;
 }
 
-const exp = experience();
 const {
-  title = `${SITE.name} — ${SITE.role}`,
-  description = `Software Engineer at iTechnolabs with ${exp.long} of experience shipping cross-platform iOS and Android apps with React Native, Expo (EAS, custom native modules, config plugins), TypeScript and Next.js.`,
+  title = `${SITE.name}, ${SITE.role}`,
+  description = `${SITE.name} builds iOS and Android apps with React Native and Expo. ${SITE.years} years of shipping apps with maps, payments, real-time data and video, from first screen to store release.`,
 } = Astro.props;
 
-const canonical = new URL(Astro.url.pathname, Astro.site ?? SITE.url).href;
-const ogImage = new URL("/og.png", Astro.site ?? SITE.url).href;
+const base = Astro.site ?? SITE.url;
+const canonical = new URL(Astro.url.pathname, base).href;
+const ogImage = new URL("/og.png", base).href;
 
 const jsonLd = {
   "@context": "https://schema.org",
@@ -22,21 +22,15 @@ const jsonLd = {
   name: SITE.name,
   jobTitle: SITE.role,
   url: SITE.url,
-  image: new URL("/avatar.webp", Astro.site ?? SITE.url).href,
   email: `mailto:${SITE.email}`,
-  address: {
-    "@type": "PostalAddress",
-    addressLocality: "Chandigarh",
-    addressCountry: "IN",
-  },
-  worksFor: { "@type": "Organization", name: "iTechnolabs" },
+  address: { "@type": "PostalAddress", addressLocality: "Chandigarh", addressCountry: "IN" },
   sameAs: [LINKS.github, LINKS.linkedin],
   knowsAbout: ["React Native", "Expo", "TypeScript", "iOS", "Android", "Next.js"],
 };
 ---
 
 <!doctype html>
-<html lang="en" class="h-full antialiased dark">
+<html lang="en" class="dark">
   <head>
     <meta charset="UTF-8" />
     <meta name="viewport" content="width=device-width, initial-scale=1" />
@@ -46,8 +40,8 @@ const jsonLd = {
     <meta name="generator" content={Astro.generator} />
     <link rel="canonical" href={canonical} />
     <link rel="icon" type="image/svg+xml" href="/icon.svg" />
-    <meta name="theme-color" content="#0e0e0f" media="(prefers-color-scheme: dark)" />
-    <meta name="theme-color" content="#f3f3f1" media="(prefers-color-scheme: light)" />
+    <meta name="theme-color" content="#0f0f10" media="(prefers-color-scheme: dark)" />
+    <meta name="theme-color" content="#ffffff" media="(prefers-color-scheme: light)" />
 
     <meta property="og:type" content="website" />
     <meta property="og:url" content={canonical} />
@@ -57,95 +51,20 @@ const jsonLd = {
     <meta property="og:image:width" content="1200" />
     <meta property="og:image:height" content="630" />
     <meta name="twitter:card" content="summary_large_image" />
-    <meta name="twitter:title" content={title} />
-    <meta name="twitter:description" content={description} />
-    <meta name="twitter:image" content={ogImage} />
 
     <script type="application/ld+json" set:html={JSON.stringify(jsonLd)} />
 
     <script is:inline>
       (() => {
-        const root = document.documentElement;
-        root.classList.add("js");
         try {
           const stored = localStorage.getItem("theme");
-          const theme =
-            stored === "light" || stored === "dark" ? stored : "dark";
-          root.classList.toggle("dark", theme === "dark");
+          const theme = stored === "light" || stored === "dark" ? stored : "dark";
+          document.documentElement.classList.toggle("dark", theme === "dark");
         } catch (_) {}
       })();
     </script>
   </head>
-  <body class="grain min-h-full flex flex-col bg-background text-foreground">
-    <a
-      href="#main"
-      class="sr-only focus:not-sr-only focus:fixed focus:left-4 focus:top-4 focus:z-[100] focus:rounded-full focus:bg-inverse focus:px-4 focus:py-2 focus:text-inverse-fg"
-      >Skip to content</a
-    >
+  <body>
     <slot />
-
-    <script>
-      // Scroll reveal
-      const io = new IntersectionObserver(
-        (entries) => {
-          for (const e of entries) {
-            if (e.isIntersecting) {
-              e.target.classList.add("is-in");
-              io.unobserve(e.target);
-            }
-          }
-        },
-        { rootMargin: "0px 0px -8% 0px" },
-      );
-      document.querySelectorAll("[data-reveal]").forEach((el) => io.observe(el));
-
-      // Pointer spotlight (fine pointers only)
-      if (window.matchMedia("(pointer: fine)").matches) {
-        const spots = document.querySelectorAll<HTMLElement>("[data-spotlight]");
-        let raf = 0;
-        window.addEventListener(
-          "pointermove",
-          (ev) => {
-            cancelAnimationFrame(raf);
-            raf = requestAnimationFrame(() => {
-              spots.forEach((el) => {
-                const r = el.getBoundingClientRect();
-                el.style.setProperty("--mx", `${ev.clientX - r.left}px`);
-                el.style.setProperty("--my", `${ev.clientY - r.top}px`);
-              });
-            });
-          },
-          { passive: true },
-        );
-      }
-
-      // Active nav link
-      const links = new Map<string, HTMLElement>();
-      document.querySelectorAll<HTMLElement>("[data-nav]").forEach((a) => {
-        links.set(a.dataset.nav!, a);
-      });
-      const sections = [...links.keys()]
-        .map((id) => document.getElementById(id))
-        .filter(Boolean) as HTMLElement[];
-      const navIo = new IntersectionObserver(
-        (entries) => {
-          for (const e of entries) {
-            if (!e.isIntersecting) continue;
-            links.forEach((a, id) =>
-              a.toggleAttribute("data-active", id === e.target.id),
-            );
-          }
-        },
-        { rootMargin: "-45% 0px -50% 0px" },
-      );
-      sections.forEach((s) => navIo.observe(s));
-
-      // Nav gets a backdrop once the page scrolls
-      const nav = document.querySelector<HTMLElement>("[data-navbar]");
-      const onScroll = () =>
-        nav?.toggleAttribute("data-scrolled", window.scrollY > 24);
-      onScroll();
-      window.addEventListener("scroll", onScroll, { passive: true });
-    </script>
   </body>
 </html>

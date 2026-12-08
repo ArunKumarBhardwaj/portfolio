@@ -22,7 +22,8 @@ export function LocalTime({
   }, [timeZone]);
   return (
     <span className="tabular-nums" suppressHydrationWarning>
-      {time ?? "--:--"} {label}
+      {time ?? "--:--"}
+      {label ? ` ${label}` : ""}
     </span>
   );
 }

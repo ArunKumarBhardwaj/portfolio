@@ -1,13 +1,6 @@
 import { useState } from "react";
-import { Check, Copy } from "lucide-react";
 
-export function CopyEmail({
-  email,
-  className = "",
-}: {
-  email: string;
-  className?: string;
-}) {
+export function CopyEmail({ email }: { email: string }) {
   const [copied, setCopied] = useState(false);
   const copy = async () => {
     try {
@@ -22,19 +15,9 @@ export function CopyEmail({
     <button
       type="button"
       onClick={copy}
-      className={`inline-flex items-center gap-2 rounded-full border border-border bg-surface px-4 py-2.5 text-sm text-foreground transition-colors hover:border-border-strong cursor-pointer ${className}`}
+      className="cursor-pointer text-[14px] text-faint transition-colors hover:text-ink"
     >
-      <span aria-live="polite" className="inline-flex items-center gap-2">
-        {copied ? (
-          <>
-            <Check className="h-4 w-4 text-status" aria-hidden /> Copied
-          </>
-        ) : (
-          <>
-            <Copy className="h-4 w-4 text-muted" aria-hidden /> Copy email
-          </>
-        )}
-      </span>
+      <span aria-live="polite">{copied ? "Copied" : "Copy"}</span>
     </button>
   );
 }

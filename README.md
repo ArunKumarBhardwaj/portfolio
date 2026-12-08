@@ -1,8 +1,6 @@
 # Astro portfolio
 
-Single-page portfolio for Arun Kumar Bhardwaj — React Native & Expo engineer.
-
-Static Astro sections with small React islands only where interaction is needed, so the page ships very little JavaScript.
+Single-page portfolio for Arun Kumar Bhardwaj, React Native & Expo engineer. A text-first page: one column, one typeface, no images.
 
 ## Commands
 
@@ -17,25 +15,21 @@ npm run preview  # preview production build
 
 ```
 src/
-  data/site.ts              # all content: projects, experience, toolbox, links
-  layouts/BaseLayout.astro  # SEO/OG/JSON-LD, theme boot, reveal + spotlight + active-nav scripts
-  pages/index.astro         # composes the sections
+  data/site.ts              # all content: intro facts, projects, experience, tools, links
+  layouts/BaseLayout.astro  # SEO / Open Graph / JSON-LD and theme boot script
+  pages/index.astro         # the page
   components/
-    sections/*.astro        # Nav, Hero, Marquee, Work, Capabilities, Experience, Toolbox, Contact
-    mocks/PhoneMock.astro   # CSS-drawn phone screens for each project
     ThemeToggle.tsx         # island: circular theme wipe (View Transitions)
-    CommandPalette.tsx      # island: ⌘K / Ctrl K menu (navigate, copy email, résumé, theme)
-    CopyEmail.tsx, LocalTime.tsx, BrandIcons.tsx
+    LocalTime.tsx           # island: live Chandigarh time
+    CopyEmail.tsx           # island: copy email to clipboard
 ```
 
-Edit content in `src/data/site.ts`. Years of experience are computed at build time from `CAREER_START`; the availability badge is controlled by `SITE.available`.
+Edit content in `src/data/site.ts` (years of experience is `SITE.years`).
 
 ## Stack
 
-- Astro + `@astrojs/react` islands
-- Tailwind CSS v4 via `@tailwindcss/vite`
-- Lucide icons; CSS-only animations (respects `prefers-reduced-motion`)
+Astro, React islands via `@astrojs/react`, Tailwind CSS v4 (`@tailwindcss/vite`), Geist Sans.
 
 ## Deploy
 
-Configured for Vercel (`vercel.json`: `astro` framework, `dist` output). `site` in `astro.config.mjs` sets canonical and Open Graph URLs; `public/og.png` is the share card.
+Configured for Vercel (`vercel.json`). `site` in `astro.config.mjs` sets canonical and Open Graph URLs; `public/og.png` is the link-preview card.
