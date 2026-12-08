@@ -13,21 +13,21 @@ const ext = { target: "_blank", rel: "noopener noreferrer" };
   </div>
 
   <main class="flex h-[100dvh] items-center overflow-y-auto px-6">
-    <div class="mx-auto w-full max-w-[460px] py-10 sm:py-16 text-[16px] leading-[1.7] sm:text-[17px]">
-      <h1 class="enter font-medium tracking-[-0.01em]" style="--i:0">{SITE.name}</h1>
-      <p class="enter text-faint" style="--i:1">{SITE.role}</p>
+    <div data-words class="mx-auto w-full max-w-[460px] py-10 sm:py-16 text-[16px] leading-[1.7] sm:text-[17px]">
+      <h1 class="font-medium tracking-[-0.01em]">{SITE.name}</h1>
+      <p class="text-faint">{SITE.role}</p>
 
-      <p class="enter mt-8 text-muted" style="--i:2">
+      <p class="mt-8 text-muted">
         I build iOS and Android apps with React Native and Expo. For {SITE.years} years I’ve
         been taking them from the first screen to the store, and I enjoy the parts close to the
         platform most: native modules, background location and release pipelines that just work.
       </p>
 
-      <p class="enter mt-5 text-muted" style="--i:3">
+      <p class="mt-5 text-muted">
         Based in {SITE.location}, where it’s <LocalTime client:idle timeZone={SITE.timeZone} label="" />.
       </p>
 
-      <p class="enter mt-5 text-muted" style="--i:4">
+      <p class="mt-5 text-muted">
         Say hello by <a class="link" href={`mailto:${SITE.email}`}>email</a>, or find me on
         <a class="link" href={LINKS.github} {...ext}>GitHub</a> and
         <a class="link" href={LINKS.linkedin} {...ext}>LinkedIn</a>. My
@@ -35,4 +35,45 @@ const ext = { target: "_blank", rel: "noopener noreferrer" };
       </p>
     </div>
   </main>
+
+  <script is:inline>
+    // Word-by-word blur-in. Runs before first paint; without JS, or with
+    // reduced motion, the text is simply shown as written.
+    (() => {
+      const root = document.querySelector("[data-words]");
+      if (!root || matchMedia("(prefers-reduced-motion: reduce)").matches) return;
+      let n = 0;
+      const word = () => {
+        const s = document.createElement("span");
+        s.className = "w";
+        s.style.setProperty("--w", n++);
+        return s;
+      };
+      const walk = (el) => {
+        for (const node of [...el.childNodes]) {
+          if (node.nodeType === 3) {
+            const frag = document.createDocumentFragment();
+            for (const part of node.textContent.split(/(\s+)/)) {
+              if (!part) continue;
+              if (/^\s+$/.test(part)) frag.append(part);
+              else {
+                const s = word();
+                s.textContent = part;
+                frag.append(s);
+              }
+            }
+            node.replaceWith(frag);
+          } else if (node.nodeName === "ASTRO-ISLAND") {
+            // Islands hydrate later: animate them whole, never touch their DOM.
+            const s = word();
+            node.replaceWith(s);
+            s.append(node);
+          } else if (node.nodeType === 1) {
+            walk(node);
+          }
+        }
+      };
+      walk(root);
+    })();
+  </script>
 </BaseLayout>

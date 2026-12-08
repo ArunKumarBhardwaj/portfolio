@@ -100,16 +100,16 @@ body {
   text-decoration-color: currentColor;
 }
 
-/* The one motion: blocks settle in, in reading order, on first load. */
-.enter {
-  animation: enter 0.7s cubic-bezier(0.2, 0.7, 0.2, 1) both;
-  animation-delay: calc(var(--i, 0) * 80ms);
+/* The one motion: words blur in one after another, in reading order.
+   Inline (not inline-block) so link underlines stay continuous. */
+.w {
+  animation: word-in 0.7s cubic-bezier(0.2, 0.7, 0.2, 1) both;
+  animation-delay: calc(var(--w, 0) * 22ms + 120ms);
 }
-@keyframes enter {
+@keyframes word-in {
   from {
     opacity: 0;
-    transform: translateY(6px);
-    filter: blur(2px);
+    filter: blur(8px);
   }
 }
 
@@ -133,7 +133,7 @@ html[data-theme-vt="active"]::view-transition-new(root) {
 }
 
 @media (prefers-reduced-motion: reduce) {
-  .enter {
+  .w {
     animation: none;
   }
 }
