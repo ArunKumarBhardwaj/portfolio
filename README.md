@@ -1,6 +1,6 @@
 # Astro portfolio
 
-Single-page portfolio for Arun Kumar Bhardwaj, React Native & Expo engineer. A text-first page: one column, one typeface, no images.
+Single-screen portfolio for Arun Kumar Bhardwaj, React Native & Expo engineer: name, a short bio and links. No scrolling, no images.
 
 ## Commands
 
@@ -15,16 +15,15 @@ npm run preview  # preview production build
 
 ```
 src/
-  data/site.ts              # all content: intro facts, projects, experience, tools, links
+  data/site.ts              # name, role, location, years, links
   layouts/BaseLayout.astro  # SEO / Open Graph / JSON-LD and theme boot script
   pages/index.astro         # the page
   components/
     ThemeToggle.tsx         # island: circular theme wipe (View Transitions)
     LocalTime.tsx           # island: live Chandigarh time
-    CopyEmail.tsx           # island: copy email to clipboard
 ```
 
-Edit content in `src/data/site.ts` (years of experience is `SITE.years`).
+Edit facts in `src/data/site.ts` (years of experience is `SITE.years`); the bio text is in `src/pages/index.astro`.
 
 ## Stack
 

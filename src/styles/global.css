@@ -1,9 +1,9 @@
-/* VOICE  work: a quiet, text-first page a hiring manager reads in a minute
-   IDEA   a well-set résumé page; type, spacing and alignment do the work
-   PICTURE none on purpose; the project list is the content
+/* VOICE  work: a calling card, read in ten seconds
+   IDEA   a single sheet: name, a few sentences, ways to reach me
+   PICTURE none on purpose; the words are the page
    COLOUR pure white / near-black ground, ink, two greys, one link blue
    TYPE   Geist Sans throughout, weight and grey carry the hierarchy
-   LAYOUT one left-aligned 620px column; label column beside rows from 640px */
+   LAYOUT one screen, no scroll: a 460px text block centred on the page */
 
 @import "tailwindcss";
 @import "@fontsource/geist-sans/400.css";
@@ -53,6 +53,12 @@ html.dark {
   color-scheme: dark;
 }
 
+html,
+body {
+  height: 100%;
+  overflow: hidden;
+}
+
 body {
   margin: 0;
   background: var(--bg);
@@ -94,20 +100,6 @@ body {
   text-decoration-color: currentColor;
 }
 
-/* Hovering one row of a list softens the others. */
-@media (hover: hover) {
-  .focus-list > .row {
-    transition: opacity 0.2s;
-  }
-  .focus-list:hover > .row {
-    opacity: 0.45;
-  }
-  .focus-list > .row:hover,
-  .focus-list > .row:focus-within {
-    opacity: 1;
-  }
-}
-
 /* The one motion: blocks settle in, in reading order, on first load. */
 .enter {
   animation: enter 0.7s cubic-bezier(0.2, 0.7, 0.2, 1) both;
@@ -143,8 +135,5 @@ html[data-theme-vt="active"]::view-transition-new(root) {
 @media (prefers-reduced-motion: reduce) {
   .enter {
     animation: none;
-  }
-  .focus-list > .row {
-    transition: none;
   }
 }
