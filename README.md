@@ -4,7 +4,10 @@ Single-screen portfolio for Arun Kumar Bhardwaj, React Native & Expo engineer: n
 
 ## Commands
 
+Requires Node 20.3 or newer (22 recommended; see `.nvmrc`).
+
 ```bash
+git checkout ccr-da56d7f5-82c1l2   # the redesign lives on this branch
 npm install
 npm run dev      # http://localhost:4321
 npm run build    # output → dist/
