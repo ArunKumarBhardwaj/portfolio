@@ -2,6 +2,7 @@
 import BaseLayout from "../layouts/BaseLayout.astro";
 import { ThemeToggle } from "../components/ThemeToggle";
 import { LocalTime } from "../components/LocalTime";
+import { LittleMe } from "../components/LittleMe";
 import { SITE, LINKS } from "../data/site";
 
 const ext = { target: "_blank", rel: "noopener noreferrer" };
@@ -13,11 +14,15 @@ const ext = { target: "_blank", rel: "noopener noreferrer" };
   </div>
 
   <main class="flex h-[100dvh] items-center overflow-y-auto px-6">
-    <div data-words class="mx-auto w-full max-w-[460px] py-10 sm:py-16 text-[16px] leading-[1.7] sm:text-[17px]">
+    <div class="mx-auto w-full max-w-[460px] py-8 sm:py-16">
+      <div class="me-in mb-5 sm:mb-6 -ml-1.5 [@media(max-height:620px)]:mb-3">
+        <LittleMe client:load />
+      </div>
+      <div data-words class="text-[16px] leading-[1.7] sm:text-[17px] [@media(max-height:620px)]:text-[15px] [@media(max-height:620px)]:leading-[1.6]">
       <h1 class="font-medium tracking-[-0.01em]">{SITE.name}</h1>
       <p class="text-faint">{SITE.role}</p>
 
-      <p class="mt-8 text-muted">
+      <p class="mt-6 text-muted">
         I build iOS and Android apps with React Native and Expo. For {SITE.years} years I’ve
         been taking them from the first screen to the store, and I enjoy the parts close to the
         platform most: native modules, background location and release pipelines that just work.
@@ -33,6 +38,7 @@ const ext = { target: "_blank", rel: "noopener noreferrer" };
         <a class="link" href={LINKS.linkedin} {...ext}>LinkedIn</a>. My
         <a class="link" href={LINKS.resume} download="ARUN_RESUME.pdf">résumé</a> has the details.
       </p>
+      </div>
     </div>
   </main>
 
