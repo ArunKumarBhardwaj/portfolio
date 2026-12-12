@@ -1,542 +1,110 @@
-import { useEffect, useState, type ReactNode } from "react";
-import { AnimatePresence, motion, useReducedMotion } from "framer-motion";
-import { ArrowUpRight, Check, Copy } from "lucide-react";
-import { ThemeToggle } from "@/components/ThemeToggle";
+import { ArrowRight, ArrowUpRight, CableCar, MapPin, Pause, Play, RotateCcw, Volume2, VolumeX } from 'lucide-react';
+import { useRide } from './useRide';
+import { smooth } from './landscape';
 
-/* ------------------------------------------------------------------ */
-/* Content                                                             */
-/* ------------------------------------------------------------------ */
-
-const EMAIL = "bhardwajarun38@gmail.com";
-const PHONE = "+91 8859099380";
-const LINKS = {
-  github: "https://github.com/ArunKumarBhardwaj",
-  linkedin: "https://www.linkedin.com/in/arun-bhardwaj-b1828b210",
-  company: "https://www.linkedin.com/company/itechnolabs-ca/posts/?feedView=all",
-  resume: "/ARUN_RESUME.pdf",
-};
-
-type Project = {
-  name: string;
-  summary: string;
-  stack: string;
-  links?: { label: string; href: string }[];
-};
-
-const PROJECTS: Project[] = [
-  {
-    name: "Mergata",
-    summary:
-      "Community app for the Albanian diaspora — live border wait times, rideshares, jobs and housing. Geofencing prompts travellers for crowdsourced reports.",
-    stack: "Expo · Geofencing · Maps",
-    links: [
-      {
-        label: "Play Store",
-        href: "https://play.google.com/store/apps/details?id=com.mergata.ride.app",
-      },
-      {
-        label: "App Store",
-        href: "https://apps.apple.com/in/app/mergata/id6753675571",
-      },
-    ],
-  },
-  {
-    name: "Swivics",
-    summary:
-      "Corporate mobility platform with recurring rides. Background location that survives Android Doze and OEM battery killers on Samsung, Xiaomi and Oppo.",
-    stack: "Expo · Background location · Maps",
-    links: [
-      {
-        label: "Customer app",
-        href: "https://apps.apple.com/us/app/swivics/id6759370893",
-      },
-      {
-        label: "Driver app",
-        href: "https://apps.apple.com/us/app/swivics-driver/id6759370949",
-      },
-    ],
-  },
-  {
-    name: "WedSuite",
-    summary:
-      "Wedding planning app with a streaming AI assistant (SSE, RAG over a vector DB), RevenueCat subscriptions, budgets, RSVPs and calendar sync.",
-    stack: "React Native · SSE · RevenueCat",
-  },
-  {
-    name: "Mezzo",
-    summary:
-      "E-scooter rentals with live telemetry from Teltonika IoT devices over WebSockets, geofenced parking and Stripe pay-as-you-go wallets.",
-    stack: "Expo · WebSockets · Stripe",
-  },
-  {
-    name: "POV",
-    summary:
-      "Short-video social app — HLS reels and stories with prefetching for instant playback, FFmpeg compression and background uploads.",
-    stack: "React Native · HLS · FFmpeg",
-  },
-];
-
-const EXPERIENCE = [
-  {
-    period: "Oct 2024 — Now",
-    role: "Software Engineer",
-    company: "iTechnolabs",
-    href: LINKS.company,
-    note: "Own EAS build and release pipelines; 99.9% crash-free across releases.",
-  },
-  {
-    period: "May 2023 — Sep 2024",
-    role: "Freelance Next.js Developer",
-    company: "Asterism Advisory",
-    note: "Marketing site on Next.js + Sanity, rate-limited Resend contact flow.",
-  },
-  {
-    period: "Jan 2023 — Apr 2023",
-    role: "Software Development Engineer I",
-    company: "Veative Labs",
-    note: "1:1 and group video learning sessions with GetStream on React Native.",
-  },
-  {
-    period: "Apr 2021 — Oct 2022",
-    role: "React Native Developer",
-    company: "SheThink",
-    note: "Shipped client apps end-to-end, including both store submissions.",
-  },
-];
-
-const STACK = [
-  {
-    group: "Mobile",
-    items:
-      "React Native, Expo, EAS Build & Submit, custom native modules, config plugins, Xcode, Android Studio",
-  },
-  {
-    group: "Web",
-    items: "TypeScript, React, Next.js, Tailwind CSS, Node.js",
-  },
-  {
-    group: "Data & services",
-    items: "REST, GraphQL, WebSockets, Firebase, Supabase, Convex, MongoDB, Stripe",
-  },
-];
-
-/* ------------------------------------------------------------------ */
-/* Motion                                                              */
-/* ------------------------------------------------------------------ */
-
-const EASE_OUT = [0.16, 1, 0.3, 1] as const; // ease-out-expo
-
-/** A line of display type that rises out of a mask. */
-function MaskLine({
-  children,
-  delay,
-}: {
-  children: ReactNode;
-  delay: number;
-}) {
-  const reduce = useReducedMotion();
+function GithubIcon({ className = "w-3.5 h-3.5" }: { className?: string }) {
   return (
-    <span className="block overflow-hidden pb-[0.08em] -mb-[0.08em]">
-      <motion.span
-        className="block"
-        initial={reduce ? false : { y: "105%" }}
-        animate={{ y: 0 }}
-        transition={{ duration: 1.1, ease: EASE_OUT, delay }}
-      >
-        {children}
-      </motion.span>
-    </span>
-  );
-}
-
-/** Fades content up once when scrolled into view. */
-function Reveal({
-  children,
-  delay = 0,
-  className,
-}: {
-  children: ReactNode;
-  delay?: number;
-  className?: string;
-}) {
-  const reduce = useReducedMotion();
-  return (
-    <motion.div
+    <svg
       className={className}
-      initial={reduce ? false : { opacity: 0, y: 16 }}
-      whileInView={{ opacity: 1, y: 0 }}
-      viewport={{ once: true, margin: "0px 0px -10% 0px" }}
-      transition={{ duration: 0.8, ease: EASE_OUT, delay }}
+      fill="currentColor"
+      viewBox="0 0 24 24"
+      aria-hidden="true"
     >
-      {children}
-    </motion.div>
+      <path
+        fillRule="evenodd"
+        d="M12 2C6.477 2 2 6.484 2 12.017c0 4.425 2.865 8.18 6.839 9.504.5.092.682-.217.682-.483 0-.237-.008-.868-.013-1.703-2.782.605-3.369-1.343-3.369-1.343-.454-1.158-1.11-1.466-1.11-1.466-.908-.62.069-.608.069-.608 1.003.07 1.531 1.032 1.531 1.032.892 1.53 2.341 1.088 2.91.832.092-.647.35-1.088.636-1.338-2.22-.253-4.555-1.113-4.555-4.951 0-1.093.39-1.988 1.029-2.688-.103-.253-.446-1.272.098-2.65 0 0 .84-.27 2.75 1.026A9.564 9.564 0 0112 6.844c.85.004 1.705.115 2.504.337 1.909-1.296 2.747-1.027 2.747-1.027.546 1.379.202 2.398.1 2.651.64.7 1.028 1.595 1.028 2.688 0 3.848-2.339 4.695-4.566 4.943.359.309.678.92.678 1.855 0 1.338-.012 2.419-.012 2.747 0 .268.18.58.688.482A10.019 10.019 0 0022 12.017C22 6.484 17.522 2 12 2z"
+        clipRule="evenodd"
+      />
+    </svg>
   );
 }
 
-/** A hairline that draws from left to right when it enters view. */
-function Rule({ delay = 0 }: { delay?: number }) {
-  const reduce = useReducedMotion();
-  return (
-    <motion.div
-      aria-hidden
-      className="h-px w-full bg-border origin-left"
-      initial={reduce ? false : { scaleX: 0 }}
-      whileInView={{ scaleX: 1 }}
-      viewport={{ once: true }}
-      transition={{ duration: 1.2, ease: EASE_OUT, delay }}
-    />
-  );
-}
-
-/* ------------------------------------------------------------------ */
-/* Small pieces                                                        */
-/* ------------------------------------------------------------------ */
-
-function LocalTime() {
-  const [time, setTime] = useState<string | null>(null);
-  useEffect(() => {
-    const fmt = new Intl.DateTimeFormat("en-GB", {
-      hour: "2-digit",
-      minute: "2-digit",
-      timeZone: "Asia/Kolkata",
-    });
-    const tick = () => setTime(fmt.format(new Date()));
-    tick();
-    const id = setInterval(tick, 15_000);
-    return () => clearInterval(id);
-  }, []);
-  return (
-    <span className="tabular-nums" suppressHydrationWarning>
-      {time ?? "--:--"} IST
-    </span>
-  );
-}
-
-function CopyEmail({ className = "" }: { className?: string }) {
-  const [copied, setCopied] = useState(false);
-  const copy = async () => {
-    try {
-      await navigator.clipboard.writeText(EMAIL);
-      setCopied(true);
-      setTimeout(() => setCopied(false), 1800);
-    } catch {
-      window.location.href = `mailto:${EMAIL}`;
-    }
-  };
-  return (
-    <button
-      type="button"
-      onClick={copy}
-      className={`inline-flex items-center gap-1.5 font-mono text-xs text-muted hover:text-foreground transition-colors cursor-pointer ${className}`}
-      aria-live="polite"
-    >
-      <AnimatePresence mode="wait" initial={false}>
-        <motion.span
-          key={copied ? "y" : "n"}
-          initial={{ opacity: 0, y: 4 }}
-          animate={{ opacity: 1, y: 0 }}
-          exit={{ opacity: 0, y: -4 }}
-          transition={{ duration: 0.18 }}
-          className="inline-flex items-center gap-1.5"
-        >
-          {copied ? (
-            <>
-              <Check className="w-3.5 h-3.5 text-signal" /> Copied
-            </>
-          ) : (
-            <>
-              <Copy className="w-3.5 h-3.5" /> Copy email
-            </>
-          )}
-        </motion.span>
-      </AnimatePresence>
-    </button>
-  );
-}
-
-function SectionHead({ title, aside }: { title: string; aside?: string }) {
-  return (
-    <div className="flex items-baseline justify-between gap-4 pb-4">
-      <h2 className="font-display text-xl sm:text-2xl font-semibold tracking-tight">
-        {title}
-      </h2>
-      {aside && (
-        <span className="font-mono text-xs text-muted-soft">{aside}</span>
-      )}
-    </div>
-  );
-}
-
-function ExternalLink({
-  href,
-  children,
-  className = "",
-}: {
-  href: string;
-  children: ReactNode;
-  className?: string;
-}) {
-  return (
-    <a
-      href={href}
-      target="_blank"
-      rel="noopener noreferrer"
-      className={`group inline-flex items-center gap-1 hover:text-signal transition-colors ${className}`}
-    >
-      {children}
-      <ArrowUpRight className="w-3.5 h-3.5 transition-transform duration-300 group-hover:translate-x-0.5 group-hover:-translate-y-0.5" />
-    </a>
-  );
-}
-
-/* ------------------------------------------------------------------ */
-/* Page                                                                */
-/* ------------------------------------------------------------------ */
+const email = 'bhardwajarun38@gmail.com';
+const stories = [
+  {
+    label: 'Your guide',
+    title: <>Arun Kumar<br/><em>Bhardwaj.</em></>,
+    description: 'I’m a software engineer from Uttarakhand. I build mobile and web applications.',
+  },
+  {
+    label: 'Mobile development',
+    title: <>One codebase,<br/><em>two platforms.</em></>,
+    description: 'I use React Native and Expo to build mobile apps for iOS and Android.',
+  },
+  {
+    label: 'Web & backend',
+    title: <>From screen<br/><em>to server.</em></>,
+    description: 'I build web apps with Next.js and use Node.js and PostgreSQL for the backend.',
+  },
+  {
+    label: 'App delivery',
+    title: <>From code<br/><em>to launch.</em></>,
+    description: 'I use Expo EAS to build, test and release apps on the App Store and Google Play.',
+  },
+];
 
 export function Portfolio() {
-  const reduce = useReducedMotion();
-
-  return (
-    <div className="min-h-[100dvh] w-full bg-background text-foreground antialiased selection:bg-[var(--selection-bg)] selection:text-[var(--selection-fg)]">
-      <div className="mx-auto w-full max-w-5xl px-5 sm:px-10">
-        {/* ---------- Top bar ---------- */}
-        <motion.header
-          initial={reduce ? false : { opacity: 0 }}
-          animate={{ opacity: 1 }}
-          transition={{ duration: 0.8, delay: 0.9 }}
-          className="flex items-center justify-between gap-4 py-5 sm:py-7 font-mono text-[11px] sm:text-xs text-muted"
-        >
-          <span className="text-foreground">AKB</span>
-          <div className="flex items-center gap-4 sm:gap-6">
-            <span className="hidden sm:inline">Chandigarh, India</span>
-            <LocalTime />
-            <ThemeToggle />
-          </div>
-        </motion.header>
-
-        {/* ---------- Hero ---------- */}
-        <section className="pt-[12vh] sm:pt-[16vh] pb-16 sm:pb-24">
-          <h1 className="font-display font-semibold tracking-[-0.035em] leading-[0.92] text-[clamp(3.25rem,13vw,9.5rem)]">
-            <MaskLine delay={0.1}>Arun Kumar</MaskLine>
-            <MaskLine delay={0.22}>
-              Bhardwaj<span className="text-signal">.</span>
-            </MaskLine>
-          </h1>
-
-          <div className="mt-10 sm:mt-14 grid gap-8 sm:grid-cols-[1fr_auto] sm:items-end">
-            <motion.p
-              initial={reduce ? false : { opacity: 0, y: 12 }}
-              animate={{ opacity: 1, y: 0 }}
-              transition={{ duration: 0.9, ease: EASE_OUT, delay: 0.55 }}
-              className="max-w-[34rem] text-lg sm:text-xl leading-relaxed text-muted"
-            >
-              I build iOS and Android apps with{" "}
-              <span className="text-foreground">React Native and Expo</span>{" "}
-              — from the first screen through EAS builds to the store review.
-              3 years and 10 months in, currently a software engineer at{" "}
-              <a
-                href={LINKS.company}
-                target="_blank"
-                rel="noopener noreferrer"
-                className="text-foreground underline decoration-border-strong underline-offset-4 hover:decoration-signal transition-colors"
-              >
-                iTechnolabs
-              </a>
-              .
-            </motion.p>
-
-            <motion.dl
-              initial={reduce ? false : { opacity: 0, y: 12 }}
-              animate={{ opacity: 1, y: 0 }}
-              transition={{ duration: 0.9, ease: EASE_OUT, delay: 0.7 }}
-              className="grid grid-cols-2 sm:grid-cols-1 gap-x-8 gap-y-3 font-mono text-xs sm:text-right"
-            >
-              <div>
-                <dt className="text-muted-soft">Experience</dt>
-                <dd className="text-foreground">3 yrs 10 mos</dd>
-              </div>
-              <div>
-                <dt className="text-muted-soft">Ships to</dt>
-                <dd className="text-foreground">iOS · Android</dd>
-              </div>
-            </motion.dl>
-          </div>
-
-          <motion.div
-            initial={reduce ? false : { opacity: 0 }}
-            animate={{ opacity: 1 }}
-            transition={{ duration: 0.9, delay: 0.85 }}
-            className="mt-10 flex flex-wrap items-center gap-x-6 gap-y-3 text-sm"
-          >
-            <a
-              href={`mailto:${EMAIL}`}
-              className="inline-flex items-center gap-2 rounded-full bg-inverse text-inverse-fg px-5 py-2.5 font-medium hover:bg-signal hover:text-white transition-colors duration-300"
-            >
-              Get in touch
-              <ArrowUpRight className="w-4 h-4" />
-            </a>
-            <a
-              href={LINKS.resume}
-              download="ARUN_RESUME.pdf"
-              className="text-muted hover:text-foreground underline decoration-border-strong underline-offset-4 hover:decoration-signal transition-colors"
-            >
-              Download résumé (PDF)
-            </a>
-          </motion.div>
-        </section>
-
-        {/* ---------- Shipped work ---------- */}
-        <section id="work" className="py-12 sm:py-16">
-          <Reveal>
-            <SectionHead
-              title="Selected work"
-              aside={`${PROJECTS.length} apps`}
-            />
-          </Reveal>
-          <Rule />
-          <ol>
-            {PROJECTS.map((p, i) => (
-              <li key={p.name}>
-                <Reveal delay={i * 0.05}>
-                  <article className="group grid gap-x-8 gap-y-2 py-6 sm:py-7 sm:grid-cols-[3rem_minmax(0,14rem)_minmax(0,1fr)]">
-                    <span className="font-mono text-xs text-muted-soft pt-2 transition-colors duration-300 group-hover:text-signal">
-                      {String(i + 1).padStart(2, "0")}
-                    </span>
-                    <div>
-                      <h3 className="font-display text-3xl sm:text-4xl font-semibold tracking-tight transition-transform duration-500 ease-[cubic-bezier(0.16,1,0.3,1)] group-hover:translate-x-1.5">
-                        {p.name}
-                      </h3>
-                      <p className="mt-1 font-mono text-[11px] text-muted-soft">
-                        {p.stack}
-                      </p>
-                    </div>
-                    <div className="sm:pt-2">
-                      <p className="text-[15px] leading-relaxed text-muted max-w-[60ch]">
-                        {p.summary}
-                      </p>
-                      {p.links && (
-                        <div className="mt-3 flex flex-wrap gap-x-5 gap-y-1 text-sm text-foreground">
-                          {p.links.map((l) => (
-                            <ExternalLink key={l.href} href={l.href}>
-                              {l.label}
-                            </ExternalLink>
-                          ))}
-                        </div>
-                      )}
-                    </div>
-                  </article>
-                </Reveal>
-                <Rule delay={0.1} />
-              </li>
-            ))}
-          </ol>
-        </section>
-
-        {/* ---------- Experience ---------- */}
-        <section id="experience" className="py-12 sm:py-16">
-          <Reveal>
-            <SectionHead title="Experience" aside="3 yrs 10 mos" />
-          </Reveal>
-          <Rule />
-          <ul>
-            {EXPERIENCE.map((e, i) => (
-              <li key={e.company}>
-                <Reveal delay={i * 0.05}>
-                  <div className="grid gap-x-8 gap-y-1 py-5 sm:grid-cols-[11rem_minmax(0,1fr)]">
-                    <span className="font-mono text-xs text-muted-soft pt-1 tabular-nums">
-                      {e.period}
-                    </span>
-                    <div>
-                      <p className="text-base sm:text-lg">
-                        <span className="font-medium">{e.role}</span>
-                        <span className="text-muted"> · </span>
-                        {e.href ? (
-                          <a
-                            href={e.href}
-                            target="_blank"
-                            rel="noopener noreferrer"
-                            className="underline decoration-border-strong underline-offset-4 hover:decoration-signal transition-colors"
-                          >
-                            {e.company}
-                          </a>
-                        ) : (
-                          e.company
-                        )}
-                      </p>
-                      <p className="mt-1 text-sm text-muted max-w-[60ch]">
-                        {e.note}
-                      </p>
-                    </div>
-                  </div>
-                </Reveal>
-                <Rule delay={0.1} />
-              </li>
-            ))}
-          </ul>
-        </section>
-
-        {/* ---------- Stack ---------- */}
-        <section id="stack" className="py-12 sm:py-16">
-          <Reveal>
-            <SectionHead title="Tools I reach for" />
-          </Reveal>
-          <Rule />
-          <dl className="grid gap-6 pt-6 sm:grid-cols-3">
-            {STACK.map((s, i) => (
-              <Reveal key={s.group} delay={i * 0.08}>
-                <dt className="font-mono text-xs text-muted-soft">{s.group}</dt>
-                <dd className="mt-2 text-[15px] leading-relaxed">{s.items}</dd>
-              </Reveal>
-            ))}
-          </dl>
-        </section>
-
-        {/* ---------- Contact ---------- */}
-        <section id="contact" className="pt-16 sm:pt-24 pb-10">
-          <Reveal>
-            <p className="text-muted text-lg">
-              Building something for iOS and Android?
-            </p>
-            <a
-              href={`mailto:${EMAIL}`}
-              className="group mt-3 inline-block font-display font-semibold tracking-[-0.03em] leading-[1] text-[clamp(1.6rem,6.2vw,4.25rem)] break-all sm:break-normal"
-            >
-              <span className="bg-[linear-gradient(currentColor,currentColor)] bg-[length:0%_2px] bg-left-bottom bg-no-repeat transition-[background-size,color] duration-500 ease-[cubic-bezier(0.16,1,0.3,1)] group-hover:bg-[length:100%_2px] group-hover:text-signal pb-1">
-                {EMAIL}
-              </span>
-            </a>
-            <div className="mt-6 flex flex-wrap items-center gap-x-6 gap-y-3 text-sm text-muted">
-              <CopyEmail />
-              <a
-                href={`tel:${PHONE.replace(/\s/g, "")}`}
-                className="font-mono text-xs hover:text-foreground transition-colors"
-              >
-                {PHONE}
-              </a>
-            </div>
-          </Reveal>
-
-          <div className="mt-16 sm:mt-24">
-            <Rule />
-            <footer className="flex flex-wrap items-center justify-between gap-4 pt-5 font-mono text-xs text-muted">
-              <div className="flex flex-wrap gap-x-5 gap-y-2">
-                <ExternalLink href={LINKS.github}>GitHub</ExternalLink>
-                <ExternalLink href={LINKS.linkedin}>LinkedIn</ExternalLink>
-                <a
-                  href={LINKS.resume}
-                  download="ARUN_RESUME.pdf"
-                  className="hover:text-signal transition-colors"
-                >
-                  Résumé
-                </a>
-              </div>
-              <span className="text-muted-soft">
-                © {new Date().getFullYear()} Arun Kumar Bhardwaj
-              </span>
-            </footer>
-          </div>
-        </section>
-      </div>
+  const ride=useRide();
+  const {progress,playing,sound,toggle,seek}=ride;
+  const action=playing ? 'Pause ride' : progress===1 ? 'Replay ride' : progress ? 'Resume ride' : 'Start the ride';
+  function caption(start:number,end:number) {
+    const enter=smooth(start,start+.062,progress);
+    const exit=smooth(end,end+.062,progress);
+    const opacity=enter-exit;
+    return {
+      inert:opacity<.5,
+      style:{opacity,translate:ride.reduced ? 'none' : `0 ${(enter+exit-1)*40}px`},
+    };
+  }
+  return <main {...ride.gestures} className={progress>.804 ? 'night' : ''}>
+    <div className="scene" aria-hidden="true">
+      <canvas ref={ride.sky}/>
+      <canvas ref={ride.cabin} className="model"/>
+      {ride.fallback && <div className="still" style={{...ride.location,backgroundPosition:ride.fallbackPosition}}/>}
     </div>
-  );
+    <button className="cabin" style={ride.location} aria-label={action} title="Drag to explore or click to play and pause" onClick={event=>event.detail ? ride.tap() : toggle()}/>
+    <header>
+      <button className="brand" onClick={()=>seek(0)} aria-label="Return to Basecamp">
+        <svg viewBox="0 0 70 44" aria-hidden="true"><circle cx="47" cy="12" r="11" fill="#ff5626"/><path fill="currentColor" d="M0 41 26 3l26 38H39L26 22 13 41zm40-26 6-9 24 35H57z"/></svg>
+        <span>Arun’s<br/>Ropeway</span>
+      </button>
+      <div className="tools">
+        <button className="round" aria-label="Ride sounds" title={sound ? 'Mute ride sounds' : 'Play ride sounds'} aria-pressed={!!sound} onClick={()=>ride.enableSound(!sound)}>{sound ? <Volume2/> : <VolumeX/>}</button>
+        <a className="resume" href="/ARUN_RESUME.pdf" target="_blank" rel="noreferrer">Resume <ArrowUpRight/></a>
+      </div>
+    </header>
+    <section className="welcome" {...caption(-.1,.082)}>
+      <div className="location"><MapPin/> Uttarakhand, India</div>
+      <h1>Ride to the<br/><em>summit<span>.</span></em></h1>
+      <p>A 40-second tour of my work.</p>
+      <button className="board" onClick={toggle}>{action} {playing ? <Pause/> : <ArrowRight/>}</button>
+    </section>
+    {stories.map((story,index)=><section className="story" key={story.label} {...caption(.14+index*.18,.26+index*.18)}>
+      <div className="location">{story.label}</div>
+      <h2>{story.title}</h2>
+      <p>{story.description}</p>
+    </section>)}
+    <section className="story contact" {...caption(.87,1.1)}>
+      <div className="location">At the summit</div>
+      <h2>What are you<br/><em>building<span>?</span></em></h2>
+      <a className="email" href={`mailto:${email}`}>{email} <ArrowUpRight/></a>
+      <div className="profiles">
+        <a href="https://github.com/ArunKumarBhardwaj"><GithubIcon className="github"/>GitHub</a>
+        <a href="https://www.linkedin.com/in/arun-bhardwaj-b1828b210">LinkedIn <ArrowUpRight/></a>
+        <a href="tel:+918859099380">Call <ArrowUpRight/></a>
+      </div>
+    </section>
+    <footer>
+      <button className="round" aria-label={action} title={action} onClick={toggle}>{playing ? <Pause/> : progress===1 ? <RotateCcw/> : <Play/>}</button>
+      <div className="trail">
+        <button onClick={()=>seek(0)}>Basecamp</button>
+        <div className="rail">
+          <div style={{width:`${progress*100}%`}}><CableCar/></div>
+          <input type="range" min="0" max="1000" step="1" value={Math.round(progress*1000)} aria-label="Ride progress" aria-valuetext={`${Math.round(progress*100)}% to summit`} onChange={event=>seek(event.currentTarget.valueAsNumber/1000)}/>
+        </div>
+        <button onClick={()=>seek(1)}>Summit</button>
+      </div>
+      <a href={`mailto:${email}`}>Contact <ArrowUpRight/></a>
+    </footer>
+  </main>;
 }

@@ -1,5 +1,1 @@
-<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 32 32" width="32" height="32">
-  <rect width="32" height="32" rx="8" fill="#050505"/>
-  <rect x="0.5" y="0.5" width="31" height="31" rx="7.5" fill="none" stroke="#27272a"/>
-  <text x="16" y="21" font-family="-apple-system, BlinkMacSystemFont, 'Segoe UI', Roboto, sans-serif" font-weight="800" font-size="14" fill="#ffffff" text-anchor="middle" letter-spacing="-0.5">AB</text>
-</svg>
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 70 48"><circle fill="#ff5626" cx="47" cy="12" r="11"/><path fill="#102e3b" d="M0 41 26 3l26 38H39L26 22 13 41zm40-26 6-9 24 35H57z"/></svg>
